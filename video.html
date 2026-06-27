@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Player Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="video-card">
+      <div class="top-bar">
+        <div>
+          <h1 id="videoTitle">Chinese Tagalog Translations</h1>
+          <p id="userEmail" class="subtitle-text"></p>
+        </div>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </div>
+
+      <div class="video-wrapper vertical-player">
+        <iframe
+          id="videoFrame"
+          src=""
+          title="Video Player"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <a id="directLink" class="direct-link" href="#" target="_blank">
+        Open video directly
+      </a>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+
+  <script>
+    if (sessionStorage.getItem("videoAccessGranted") !== "true") {
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("videoTitle").textContent = window.APP_CONFIG.VIDEO_TITLE;
+      document.getElementById("videoFrame").src = window.APP_CONFIG.VIDEO_EMBED_URL;
+      document.getElementById("directLink").href = window.APP_CONFIG.VIDEO_DIRECT_LINK;
+      
+      const activeUser = sessionStorage.getItem("savedUser");
+      document.getElementById("userEmail").textContent = "Logged in as: " + activeUser;
+
+      document.getElementById("logoutBtn").addEventListener("click", function() {
+        sessionStorage.removeItem("videoAccessGranted");
+        sessionStorage.removeItem("savedUser");
+        window.location.href = "index.html";
+      });
+    }
+  </script>
+</body>
+</html>
